@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animation</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #111;
+        color: #fff;
+        font-family: sans-serif;
+      }
+
+      /* Corner Boxes (Original Outer Animation) */
+      .box {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border-radius: 12px;
+        animation: movebox ease 4s infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Outer Animation Delays (1s Stagger) */
+      #parent {
+        animation-delay: 0s;
+      }
+      #psycho {
+        animation-delay: 1s;
+      }
+      #yoo {
+        animation-delay: 2s;
+      }
+      #hehe {
+        animation-delay: 3s;
+      }
+
+      /* Original Box Colors */
+      #parent,
+      #c-parent {
+        background-color: #ff0000;
+      }
+      #psycho,
+      #c-psycho {
+        background-color: #00ff00;
+      }
+      #yoo,
+      #c-yoo {
+        background-color: #0000ff;
+      }
+      #hehe,
+      #c-hehe {
+        background-color: #ffff00;
+      }
+
+      /* Corner Keyframes */
+      @keyframes movebox {
+        0% {
+          transform: translate(0px, 0px);
+        }
+        25% {
+          transform: translate(calc(100vw - 100px), 0px);
+        }
+        50% {
+          transform: translate(calc(100vw - 100px), calc(100vh - 100px));
+        }
+        75% {
+          transform: translate(0px, calc(100vh - 100px));
+        }
+        100% {
+          transform: translate(0px, 0px);
+        }
+      }
+
+      /* Center 2x2 Grid Layout */
+      .center-box {
+        position: absolute;
+        top: calc(50vh - 50px);
+        left: calc(50vw - 50px);
+        width: 100px;
+        height: 100px;
+        border-radius: 12px;
+        animation-duration: 4s;
+        animation-timing-function: ease;
+        animation-iteration-count: infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Initial 2x2 Grid Placement with gap */
+      #c-parent {
+        margin-top: -52px;
+        margin-left: -52px;
+        animation-name: pulseTopLeft;
+        animation-delay: 0s;
+      }
+
+      #c-psycho {
+        margin-top: -52px;
+        margin-left: 52px;
+        animation-name: pulseTopRight;
+        animation-delay: 1s;
+      }
+
+      #c-yoo {
+        margin-top: 52px;
+        margin-left: 52px;
+        animation-name: pulseBottomRight;
+        animation-delay: 2s;
+      }
+
+      #c-hehe {
+        margin-top: 52px;
+        margin-left: -52px;
+        animation-name: pulseBottomLeft;
+        animation-delay: 3s;
+      }
+
+      /* Sequential Staggered Outward Animation Keyframes */
+      @keyframes pulseTopLeft {
+        0%,
+        25%,
+        100% {
+          transform: translate(0, 0);
+        }
+        12.5% {
+          transform: translate(-100px, -100px);
+        }
+      }
+
+      @keyframes pulseTopRight {
+        0%,
+        25%,
+        100% {
+          transform: translate(0, 0);
+        }
+        12.5% {
+          transform: translate(100px, -100px);
+        }
+      }
+
+      @keyframes pulseBottomRight {
+        0%,
+        25%,
+        100% {
+          transform: translate(0, 0);
+        }
+        12.5% {
+          transform: translate(100px, 100px);
+        }
+      }
+
+      @keyframes pulseBottomLeft {
+        0%,
+        25%,
+        100% {
+          transform: translate(0, 0);
+        }
+        12.5% {
+          transform: translate(-100px, 100px);
+        }
+      }
+
+      /* Centered & Vibrating Paragraph */
+      /* Centered & Vibrating Paragraph (Placed in Background) */
+      .vibrating-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 80%;
+        max-width: 600px;
+        text-align: center;
+        z-index: -1; /* Placed behind the animated boxes */
+        animation: vibrate 0.2s infinite alternate;
+        pointer-events: none;
+      }
+
+      /* Vibration keyframes */
+      @keyframes vibrate {
+        0% {
+          transform: translate(-50%, -50%) translate(-2px, -1px) rotate(-0.5deg);
+        }
+        50% {
+          transform: translate(-50%, -50%) translate(2px, 1px) rotate(0.5deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) translate(-1px, 2px) rotate(0deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Audio (Replace 'your-audio-file.mp3' with your actual audio URL or file path) -->
+    <audio autoplay loop src="your-audio-file.mp3"></audio>
+
+    <!-- Corner Outer Boxes -->
+    <div class="box" id="parent">
+      <p><strong>Javascript</strong></p>
+    </div>
+    <div class="box" id="psycho">
+      <p><strong>Python</strong></p>
+    </div>
+    <div class="box" id="yoo">
+      <p><strong>Html</strong></p>
+    </div>
+    <div class="box" id="hehe">
+      <p><strong>Css</strong></p>
+    </div>
+
+    <!-- Center 2x2 Grid Sequential Boxes -->
+    <div class="center-box" id="c-parent">
+      <p><strong>Javascript</strong></p>
+    </div>
+    <div class="center-box" id="c-psycho">
+      <p><strong>Python</strong></p>
+    </div>
+    <div class="center-box" id="c-yoo">
+      <p><strong>Html</strong></p>
+    </div>
+    <div class="center-box" id="c-hehe">
+      <p><strong>Css</strong></p>
+    </div>
+
+    <!-- Centered & Vibrating Paragraph -->
+    <p class="vibrating-text">
+      HTML, CSS, and JavaScript form the essential triad of technologies that
+      power every interactive website on the modern web, each serving a distinct
+      yet complementary role in digital content creation. HTML (HyperText Markup
+      Language) acts as the fundamental blueprint, providing the structural
+      skeleton of web pages through elements like headings, paragraphs, images,
+      forms, and containers. It gives meaning and organization to raw content so
+      web browsers know how to group and display the text and media. CSS
+      (Cascading Style Sheets) builds upon this foundation by acting as the
+      design system, controlling the visual aesthetic of the page. It manages
+      everything from color palettes, typography, and background images to
+      complex multi-column grid layouts, responsive designs tailored for mobile
+      screens, and smooth visual transitions or animations. JavaScript completes
+      the triad as the dynamic engine, introducing behavior and logic to
+      transform static web pages into rich, interactive applications. It enables
+      real-time responses to user inputs, dynamic content updating without
+      refreshing the page, complex data handling, interactive graphics, and
+      seamless communication with server-side web servers. Together, HTML
+      structures the content, CSS styles the appearance, and JavaScript drives
+      the interactivity, allowing developers to craft engaging, responsive, and
+      functional web applications that work consistently across millions of
+      devices worldwide.
+    </p>
+  </body>
+</html>
