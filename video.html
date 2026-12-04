@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Financial | Web3 Trading Interface</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Enable smooth scrolling for anchor links */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Background gradient with depth glow effects */
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090a0f 60%);
+        background-attachment: fixed;
+        color: #e2e8f0;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      /* Top Navigation Bar */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 20px;
+      }
+
+      .brand {
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      .brand:hover {
+        transform: scale(1.02);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        background-color: #6366f1;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #6366f1;
+        animation: pulse-glow 2s infinite ease-in-out;
+      }
+
+      /* Pulse animation for the brand dot */
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 8px #6366f1;
+        }
+        50% {
+          box-shadow: 0 0 18px #818cf8;
+        }
+      }
+
+      .nav-links a {
+        position: relative;
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 0.95rem;
+        margin-left: 28px;
+        padding-bottom: 4px;
+        transition: color 0.3s ease;
+      }
+
+      /* Animated hover underline for nav links */
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: #38bdf8;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #38bdf8;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero Content Area */
+      .hero-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 50px 20px 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(99, 102, 241, 0.15);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        color: #818cf8;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        cursor: default;
+      }
+
+      .badge:hover {
+        background: rgba(99, 102, 241, 0.25);
+        border-color: rgba(99, 102, 241, 0.6);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+      }
+
+      .hero-header h2 {
+        font-size: 2.6rem;
+        color: #ffffff;
+        margin-bottom: 16px;
+        letter-spacing: -0.8px;
+        line-height: 1.25;
+      }
+
+      .description {
+        color: #94a3b8;
+        max-width: 620px;
+        margin: 0 auto 48px;
+        font-size: 1.05rem;
+      }
+
+      /* Laptop Frame Layout & Interactive Hover Glow */
+      .laptop-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 780px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 40px;
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      .laptop-wrapper:hover {
+        transform: translateY(-6px);
+      }
+
+      .laptop-screen {
+        position: relative;
+        width: 100%;
+        padding-top: 62.5%; /* Maintains 16:10 ratio */
+        background: #000000;
+        border: 12px solid #1e293b;
+        border-radius: 14px 14px 0 0;
+        overflow: hidden;
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.8),
+          0 0 30px rgba(99, 102, 241, 0.1);
+        transition: box-shadow 0.4s ease;
+      }
+
+      .laptop-wrapper:hover .laptop-screen {
+        box-shadow:
+          0 30px 60px -12px rgba(0, 0, 0, 0.9),
+          0 0 50px rgba(99, 102, 241, 0.35);
+      }
+
+      .laptop-screen video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .laptop-base {
+        position: relative;
+        width: 112%;
+        height: 14px;
+        background: linear-gradient(to bottom, #475569, #1e293b);
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+      }
+
+      .laptop-base::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: #0f172a;
+        border-radius: 0 0 4px 4px;
+      }
+
+      /* Feature Cards (Interactive Hover & Glow) */
+      .info-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        max-width: 1050px;
+        margin: 40px auto 80px;
+        padding: 0 20px;
+      }
+
+      .info-card {
+        position: relative;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        padding: 28px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .info-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(99, 102, 241, 0.5);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.4),
+          0 0 20px rgba(99, 102, 241, 0.2);
+      }
+
+      .info-card.highlight {
+        border-color: rgba(99, 102, 241, 0.3);
+        background: linear-gradient(
+          135deg,
+          rgba(30, 27, 75, 0.6) 0%,
+          rgba(15, 23, 42, 0.6) 100%
+        );
+      }
+
+      .card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+
+      .info-card:hover .card-icon {
+        transform: scale(1.2) rotate(5deg);
+      }
+
+      .info-card h4 {
+        font-size: 1.1rem;
+        color: #f8fafc;
+        margin-bottom: 8px;
+        transition: color 0.3s ease;
+      }
+
+      .info-card:hover h4 {
+        color: #38bdf8;
+      }
+
+      .info-card p {
+        font-size: 0.9rem;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="header">
+      <div class="brand"><span class="dot"></span> Apex Terminal</div>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#security">Security</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-container" id="overview">
+      <div class="hero-header">
+        <span class="badge">Next-Gen Crypto Platform</span>
+        <h2>Real-Time Market Intelligence at Your Fingertips</h2>
+        <p class="description">
+          Monitor assets, track live candlestick trends, and execute trades with
+          zero-latency visual tools built for professional traders.
+        </p>
+      </div>
+
+      <!-- Laptop Showcase Frame -->
+      <div class="laptop-wrapper">
+        <div class="laptop-screen">
+          <video
+            data-v-e90badf3=""
+            src="https://cdn.dribbble.com/userupload/4254346/file/original-5d72ec56d5fecf4110fdb96348683797.mp4"
+            loop="loop"
+            poster="https://cdn.dribbble.com/userupload/4254346/file/still-709c75cd867ddb8fc1df8433f75472f5.png"
+            preload="auto"
+            playsinline=""
+            muted="muted"
+            autoplay="autoplay"
+          ></video>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </section>
+
+    <!-- Feature Grid Section -->
+    <section class="info-section" id="analytics">
+      <div class="info-card">
+        <div class="card-icon">📈</div>
+        <h4>Live Candlestick Feeds</h4>
+        <p>
+          Sub-millisecond chart rendering with customizable technical indicators
+          and historical performance overlays.
+        </p>
+      </div>
+
+      <div class="info-card highlight">
+        <div class="card-icon">⚡</div>
+        <h4>Automated Execution</h4>
+        <p>
+          Set trigger prices, smart stop-loss orders, and automated trading
+          algorithms directly from the chart window.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-icon">🛡️</div>
+        <h4>Non-Custodial Security</h4>
+        <p>
+          Maintain full control over your private keys while connecting hardware
+          wallets seamlessly to the terminal.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

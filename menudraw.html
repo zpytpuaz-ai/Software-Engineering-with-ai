@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>menu</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 0;
+      }
+
+      #menu {
+        display: none;
+      }
+
+      label[for="menu"] {
+        display: block;
+        
+        color: #000000;
+        padding: 10px 20px;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      nav {
+        display: none;
+       
+      }
+
+      nav a {
+        display: block;
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 20px;
+      }
+
+      nav a:hover {
+        background-color: #555;
+      }
+
+      #menu:checked + label + nav {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="checkbox" id="menu" />
+    <label for="menu">☰</label>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </nav>
+  </body>
+</html>

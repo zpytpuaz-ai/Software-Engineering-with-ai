@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Registration Form</title>
+
+    <style>
+
+        /* ------------------------------
+           GENERAL PAGE
+        ------------------------------ */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #111111;
+            background-color: white;
+        }
+
+
+        /* ------------------------------
+           TOP BANNER
+        ------------------------------ */
+
+        .banner {
+            background: linear-gradient(to right, #f4f8f7, #b9ebdc);
+            padding: 75px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .banner-left {
+            width: 55%;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin: 0 0 20px 0;
+        }
+
+        .green-text {
+            color: #18a57e;
+        }
+
+        .banner p {
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+
+        /* ------------------------------
+           MENTORS
+        ------------------------------ */
+
+        .mentors {
+            width: 35%;
+            text-align: center;
+        }
+
+        .mentors p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .mentor-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mentor {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #d9eee8;
+            border: 4px solid white;
+            margin-left: -8px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .more {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid white;
+            margin-left: -8px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+
+        /* ------------------------------
+           FORM
+        ------------------------------ */
+
+        .form-container {
+            width: 88%;
+            margin: 70px auto;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            min-height: 100px;
+
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .form-row label,
+        .question {
+            width: 35%;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .form-input {
+            width: 65%;
+        }
+
+        input,
+        select {
+            width: 100%;
+            box-sizing: border-box;
+
+            border: none;
+            outline: none;
+
+            font-size: 25px;
+            color: #333333;
+
+            padding: 15px;
+            background-color: #fafafa;
+        }
+
+        input::placeholder {
+            color: #8993a3;
+        }
+
+        select {
+            color: #8993a3;
+        }
+
+
+        /* ------------------------------
+           PHONE NUMBER
+        ------------------------------ */
+
+        .phone-box {
+            display: flex;
+            align-items: center;
+
+            background-color: #fafafa;
+            border-radius: 10px;
+        }
+
+        .country-code {
+            padding: 15px;
+            font-size: 24px;
+            white-space: nowrap;
+        }
+
+        .phone-box input {
+            background-color: transparent;
+        }
+
+
+        /* ------------------------------
+           COURSE OPTIONS
+        ------------------------------ */
+
+        .course-options {
+            margin-bottom: 10px;
+        }
+
+        .course-options span {
+            display: inline-block;
+
+            border: 1px solid #d5d5d5;
+            border-radius: 20px;
+
+            padding: 8px 18px;
+            margin-right: 5px;
+
+            font-size: 16px;
+        }
+
+
+        /* ------------------------------
+           RADIO BUTTONS
+        ------------------------------ */
+
+        .radio-options {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .radio-options label {
+            width: auto;
+            font-size: 23px;
+            font-weight: normal;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-options input {
+            width: 23px;
+            height: 23px;
+            margin-right: 8px;
+        }
+
+
+        /* ------------------------------
+           SUBMIT BUTTON
+        ------------------------------ */
+
+        .submit-area {
+            margin-top: 60px;
+        }
+
+        .submit-button {
+            background-color: #19a57e;
+            color: white;
+
+            border: none;
+            border-radius: 10px;
+
+            padding: 16px 25px;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow: 3px 4px 0px #075b48;
+        }
+
+        .submit-button:hover {
+            background-color: #148c6b;
+        }
+
+
+        /* ------------------------------
+           MOBILE SCREEN
+        ------------------------------ */
+
+        @media (max-width: 800px) {
+
+            .banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .banner-left,
+            .mentors {
+                width: 100%;
+            }
+
+            .banner h1 {
+                font-size: 35px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 0;
+            }
+
+            .form-row label,
+            .question,
+            .form-input {
+                width: 100%;
+            }
+
+            .form-row label,
+            .question {
+                margin-bottom: 15px;
+            }
+
+            .radio-options {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ============================
+         TOP BANNER
+    ============================= -->
+
+    <div class="banner">
+
+        <div class="banner-left">
+
+            <h1>
+                Ready to Level Up?
+                <span class="green-text">Enroll Now!</span> 🚀
+            </h1>
+
+            <p>
+                Master the skills that matter. Whether you're starting
+                or leveling up, we've got the course for you!
+            </p>
+
+        </div>
+
+
+        <div class="mentors">
+
+            <p>
+                Guided by mentors who turn
+                "I can't" into "Watch me do this!"
+            </p>
+
+            <div class="mentor-list">
+
+                <div class="mentor">M1</div>
+                <div class="mentor">M2</div>
+                <div class="mentor">M3</div>
+                <div class="mentor">M4</div>
+                <div class="mentor">M5</div>
+
+                <div class="more">+53</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================
+         REGISTRATION FORM
+    ============================= -->
+
+    <form class="form-container">
+
+
+        <!-- FULL NAME -->
+
+        <div class="form-row">
+
+            <label for="fullname">
+                Full Name
+            </label>
+
+            <div class="form-input">
+
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="Enter your Full Name"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EMAIL -->
+
+        <div class="form-row">
+
+            <label for="email">
+                Email
+            </label>
+
+            <div class="form-input">
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your Email"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PHONE NUMBER -->
+
+        <div class="form-row">
+
+            <label for="phone">
+                Phone Number
+            </label>
+
+            <div class="form-input">
+
+                <div class="phone-box">
+
+                    <span class="country-code">
+                        🇳🇵 +977
+                    </span>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ADDRESS -->
+
+        <div class="form-row">
+
+            <label for="address">
+                Address
+            </label>
+
+            <div class="form-input">
+
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    placeholder="Enter your Address"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- COURSE -->
+
+        <div class="form-row">
+
+            <div class="question">
+                Course
+            </div>
+
+            <div class="form-input">
+
+                <div class="course-options">
+
+                    <span>JRP</span>
+                    <span>Diploma</span>
+                    <span>SEE</span>
+                    <span>+2</span>
+
+                </div>
+
+                <select name="course" required>
+
+                    <option value="">
+                        Select your course
+                    </option>
+
+                    <option value="web-development">
+                        Web Development
+                    </option>
+
+                    <option value="software-engineering">
+                        Software Engineering with AI
+                    </option>
+
+                    <option value="graphic-design">
+                        Graphic Design
+                    </option>
+
+                    <option value="digital-marketing">
+                        Digital Marketing
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EDUCATION LEVEL -->
+
+        <div class="form-row">
+
+            <label for="education">
+                Education Level
+            </label>
+
+            <div class="form-input">
+
+                <select
+                    id="education"
+                    name="education"
+                    required
+                >
+
+                    <option value="">
+                        Select your education level
+                    </option>
+
+                    <option value="see">
+                        SEE
+                    </option>
+
+                    <option value="plus-two">
+                        +2
+                    </option>
+
+                    <option value="bachelor">
+                        Bachelor's
+                    </option>
+
+                    <option value="master">
+                        Master's
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEARNING FORMAT -->
+
+        <div class="form-row">
+
+            <div class="question">
+                Preferred Learning Format
+            </div>
+
+            <div class="form-input">
+
+                <div class="radio-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="learning"
+                            value="physical"
+                        >
+                        Physical
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="learning"
+                            value="online"
+                        >
+                        Online
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="learning"
+                            value="hybrid"
+                        >
+                        Hybrid
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LAPTOP -->
+
+        <div class="form-row">
+
+            <div class="question">
+                Do you have a Laptop?
+            </div>
+
+            <div class="form-input">
+
+                <div class="radio-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="laptop"
+                            value="yes"
+                        >
+                        Yes
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="laptop"
+                            value="no"
+                        >
+                        No
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HOW DID YOU FIND US -->
+
+        <div class="form-row">
+
+            <label for="source">
+                How did you find us?
+            </label>
+
+            <div class="form-input">
+
+                <select
+                    id="source"
+                    name="source"
+                >
+
+                    <option value="">
+                        Select an option
+                    </option>
+
+                    <option value="facebook">
+                        Facebook
+                    </option>
+
+                    <option value="instagram">
+                        Instagram
+                    </option>
+
+                    <option value="youtube">
+                        YouTube
+                    </option>
+
+                    <option value="google">
+                        Google
+                    </option>
+
+                    <option value="friend">
+                        Friend
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- REFERRAL -->
+
+        <div class="form-row">
+
+            <div class="question">
+                Received any referrals?
+            </div>
+
+            <div class="form-input">
+
+                <div class="radio-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="referral"
+                            value="yes"
+                        >
+                        Yes
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="referral"
+                            value="no"
+                        >
+                        No
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SUBMIT BUTTON -->
+
+        <div class="submit-area">
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                Submit Now
+            </button>
+
+        </div>
+
+
+    </form>
+
+    <!-- ==============================================
+         LOCALSTORAGE FUNCTIONALITY & DISPLAY PANEL
+    =============================================== -->
+    
+    <!-- Display Box on the Webpage -->
+    <div style="width: 88%; margin: 40px auto; padding: 20px; border: 2px dashed #18a57e; border-radius: 10px; font-family: Arial, sans-serif;">
+        <h3 style="margin-top: 0; color: #18a57e;">Stored Form Data (LocalStorage)</h3>
+        
+        <button type="button" onclick="showSavedData()" style="padding: 10px 15px; cursor: pointer; background-color: #18a57e; color: white; border: none; border-radius: 5px; font-weight: bold;">
+            View Stored Data
+        </button>
+        
+        <button type="button" onclick="clearSavedData()" style="padding: 10px 15px; cursor: pointer; background-color: #d9534f; color: white; border: none; border-radius: 5px; margin-left: 10px; font-weight: bold;">
+            Clear Stored Data
+        </button>
+
+        <pre id="dataDisplay" style="background: #f4f4f4; padding: 15px; border-radius: 5px; margin-top: 15px; overflow-x: auto; font-size: 16px;">Click "View Stored Data" to see your submissions.</pre>
+    </div>
+
+    <!-- Script to Handle LocalStorage -->
+    <script>
+        // Select the form element
+        const form = document.querySelector('.form-container');
+
+        // Handle Form Submission
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevents page reload
+
+            // Collect form inputs into an object
+            const formData = {
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                course: form.querySelector('select[name="course"]').value,
+                education: document.getElementById('education').value,
+                learningFormat: form.querySelector('input[name="learning"]:checked')?.value || 'Not selected',
+                hasLaptop: form.querySelector('input[name="laptop"]:checked')?.value || 'Not selected',
+                source: document.getElementById('source').value,
+                hasReferral: form.querySelector('input[name="referral"]:checked')?.value || 'Not selected',
+                submittedAt: new Date().toLocaleString()
+            };
+
+            // Get existing list from LocalStorage, or create a new empty array
+            const existingRegistrations = JSON.parse(localStorage.getItem('courseRegistrations')) || [];
+
+            // Add new submission
+            existingRegistrations.push(formData);
+
+            // Save back to LocalStorage as text string
+            localStorage.setItem('courseRegistrations', JSON.stringify(existingRegistrations));
+
+            alert('Form submitted! Saved to LocalStorage.');
+            form.reset(); // Clear form fields
+            showSavedData(); // Automatically update the box on page
+        });
+
+        // Function to read and show data on page
+        function showSavedData() {
+            const rawData = localStorage.getItem('courseRegistrations');
+            const displayElement = document.getElementById('dataDisplay');
+
+            if (!rawData || JSON.parse(rawData).length === 0) {
+                displayElement.textContent = "No saved registrations found.";
+                return;
+            }
+
+            // Format JSON to be readable
+            displayElement.textContent = JSON.stringify(JSON.parse(rawData), null, 2);
+        }
+
+        // Function to delete stored data
+        function clearSavedData() {
+            localStorage.removeItem('courseRegistrations');
+            document.getElementById('dataDisplay').textContent = "LocalStorage has been cleared.";
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>

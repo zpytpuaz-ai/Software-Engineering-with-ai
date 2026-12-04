@@ -1,0 +1,35 @@
+<!-- ==============================================
+         TABLE DISPLAY PANEL & LOCALSTORAGE
+    =============================================== -->
+    <div style="width: 88%; margin: 40px auto; padding: 20px; border: 2px dashed #18a57e; border-radius: 10px; font-family: Arial, sans-serif; background: #fff;">
+        <h3 style="margin-top: 0; color: #18a57e;">Stored Form Data (Table View)</h3>
+        
+        <div style="margin-bottom: 15px;">
+            <button type="button" onclick="clearSavedData()" style="padding: 10px 15px; cursor: pointer; background-color: #d9534f; color: white; border: none; border-radius: 5px; font-weight: bold;">
+                Clear Stored Data
+            </button>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table id="registrationTable" style="width: 100%; border-collapse: collapse; background-color: #fff; text-align: left;">
+                <thead>
+                    <tr style="background-color: #18a57e; color: white;">
+                        <th style="padding: 10px; border: 1px solid #ddd;">Full Name</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Email</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Phone</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Address</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Course</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Education</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Learning</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Laptop</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Source</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Referral</th>
+                        <th style="padding: 10px; border: 1px solid #ddd;">Submitted At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dynamically populated rows will appear here -->
+                </tbody>
+            </table>
+        </div>
+    </div>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Course Registration Form</title>
+
+    <style>
+        .head-box {
+        border: 1px solid #d0d0d0;
+        border-radius: 10px;
+        padding: 32px 30px 38px;
+        margin-bottom: 20px;
+        background-color: light green ;
+      }
+      .course-box {
+        border: 1px solid #d0d0d0;
+        border-radius: 10px;
+        padding: 32px 30px 38px;
+        margin-bottom: 20px;
+      }
+
+      input[type="email"],
+      input[type="text"],
+      input[type="tel"],
+      select {
+        width: 75%;
+        padding: 10px;
+        box-sizing: border-box;
+        margin-top: 8px;
+      }
+
+      .required {
+        color: red;
+      }
+
+      .option {
+        display: block;
+        margin-top: 12px;
+      }
+
+      input[type="submit"] {
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      input[type="submit"]:hover {
+        background-color: darkgreen;
+      }
+    </style>
+  </head>
+
+  <body>
+    <form action="#">
+      <div class="head-box">
+        <label for="text">Ready to Level Up? Enroll Now!</label><br /><br />
+
+        <label>
+          Master the skills that matter. Whether you're starting or leveling up, we've got the course for you! </label
+        ><br />
+      </div>
+
+      <!-- Email -->
+      <div class="course-box">
+        <label for="fname">Email*</label><br />
+        <input
+          type="email"
+          id="fname"
+          name="fname"
+          placeholder="john@example.com"
+        />
+      </div>
+      
+      <!-- Interested Course -->
+      <div class="course-box">
+        <label for="interested-course">
+          Interested course <span class="required">*</span> </label
+        ><br />
+
+        <select id="interested-course" name="interested-course">
+          <option value="" selected>Choose</option>
+          <option value="full-stack-mern">
+            Full Stack MERN Diploma Course
+          </option>
+        </select>
+      </div>
+
+      <!-- Name -->
+      <div class="course-box">
+        <label for="name">Name:</label><br />
+        <input type="text" id="name" name="name" placeholder="Your answer" />
+      </div>
+
+      <!-- Phone -->
+      <div class="course-box">
+        <label for="phone">Phone:</label><br />
+        <input type="text" id="phone" name="phone" placeholder="Your answer" />
+      </div>
+
+      <!-- Address -->
+      <div class="course-box">
+        <label for="address">Address:</label><br />
+        <input
+          type="text"
+          id="address"
+          name="address"
+          placeholder="Your answer"
+        />
+      </div>
+
+      <!-- Institution -->
+      <div class="course-box">
+        <label for="institution"> College / Institution Name* </label
+        ><br /><br />
+
+        <label>
+          If you're a graduate please mention your last college / University
+          Name. </label
+        ><br />
+
+        <input
+          type="text"
+          id="institution"
+          name="institution"
+          placeholder="Your answer"
+        />
+      </div>
+
+      <!-- Course Duration -->
+      <div class="course-box">
+        <label for="duration">
+          How long Course do you prefer to take in the above Subject Matter?
+          <span class="required">*</span> </label
+        ><br />
+
+        <select id="duration" name="duration">
+          <option value="" selected>Choose</option>
+          <option value="1-month">1 Month</option>
+          <option value="3-months">3 Months</option>
+          <option value="6-months">6 Months</option>
+          <option value="1-year">1 Year</option>
+        </select>
+      </div>
+
+      <!-- Grade -->
+      <div class="course-box">
+        <label for="grade">
+          In which grade do you study?
+          <span class="required">*</span> </label
+        ><br />
+
+        <select id="grade" name="grade">
+          <option value="" selected>Choose</option>
+          <option value="plus-two">Plus Two (+2)</option>
+          <option value="bachelor-first">Bachelor first year</option>
+          <option value="bachelor-second">Bachelor second year</option>
+          <option value="dropout">Dropout</option>
+        </select>
+      </div>
+
+      <!-- How did you hear -->
+      <div class="course-box">
+        <label for="source">
+          How did you hear about us?
+          <span class="required">*</span> </label
+        ><br />
+
+        <select id="source" name="source">
+          <option value="" selected>Choose</option>
+          <option value="social-media">Social media</option>
+          <option value="google-search">Google search</option>
+          <option value="friends-family">Friends and family</option>
+          <option value="website-ads">Website ads</option>
+        </select>
+      </div>
+
+      <!-- Emergency Contact -->
+      <div class="course-box">
+        <label for="emergency-contact"> Emergency Contact Number * </label
+        ><br /><br />
+
+        <label> (In case of health Issues during the classes) </label><br />
+
+        <input
+          type="tel"
+          id="emergency-contact"
+          name="emergency-contact"
+          placeholder="Your answer"
+        />
+      </div>
+
+      <!-- Course Mode -->
+      <div class="course-box">
+        <div class="question">
+          How do you wish to take this course?
+          <span class="required">*</span>
+        </div>
+
+        <label class="option">
+          <input type="radio" name="course-mode" value="online" />
+          Online Live. (Same Live training via Meet, Zoom)
+        </label>
+
+        <label class="option">
+          <input type="radio" name="course-mode" value="office" />
+          On Office. (Sankhamul Kathmandu)
+        </label>
+
+        <label class="option">
+          <input type="radio" name="course-mode" value="hybrid" />
+          Hybrid (Online and Offline Both)
+        </label>
+      </div>
+
+      <!-- Shift -->
+      <div class="course-box">
+        <div class="question">
+          Please choose your preferred shift.
+          <span class="required">*</span>
+        </div>
+
+        <label class="option">
+          <input type="radio" name="shift" value="morning" />
+          Morning Shift
+        </label>
+
+        <label class="option">
+          <input type="radio" name="shift" value="evening" />
+          Evening Shift
+        </label>
+
+        <label class="option">
+          <input type="radio" name="shift" value="hybrid" />
+          Hybrid (Online and Offline Both)
+        </label>
+      </div>
+
+      <!-- Feasible Time -->
+      <div class="course-box">
+        <div class="question">
+          Please choose the most feasible time for you to attend the classes.
+          <span class="required">*</span>
+        </div>
+
+        <label class="option">
+          <input type="radio" name="class-time" value="morning" />
+          Morning Shift (7 am to 9 am)
+        </label>
+
+        <label class="option">
+          <input type="radio" name="class-time" value="afternoon" />
+          Afternoon Shift (10 am to 12 pm)
+        </label>
+
+        <label class="option">
+          <input type="radio" name="class-time" value="evening" />
+          Evening Shift (4 pm to 6 pm)
+        </label>
+
+        <label class="option">
+          <input type="radio" name="class-time" value="night" />
+          Night Shift (7 pm to 9 pm)
+        </label>
+      </div>
+
+      <!-- Laptop -->
+      <div class="course-box">
+        <div class="question">
+          Do you have a laptop or not?
+          <span class="required">*</span>
+        </div>
+
+        <label class="option">
+          <input type="radio" name="laptop" value="yes" />
+          Yes, I have a laptop
+        </label>
+
+        <label class="option">
+          <input type="radio" name="laptop" value="no" />
+          No, I do not have a laptop
+        </label>
+      </div>
+
+      <!-- Thank You -->
+      <div class="course-box">
+        <label for="thank-you">Thank You</label>
+      </div>
+
+      <!-- Submit -->
+      <input type="submit" value="Submit" />
+    </form>
+  </body>
+</html>
