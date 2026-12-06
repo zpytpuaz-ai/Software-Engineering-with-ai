@@ -27,10 +27,6 @@ export default function App() {
     }
   }
 
-  useEffect(() => {
-    fetchExpenses();
-  }, []);
-
   async function fetchBudgets() {
     try {
       const res = await fetch("http://localhost:5000/api/budgets");
@@ -68,8 +64,6 @@ export default function App() {
         throw new Error(errData.error || "Failed to save expense");
       }
 
-      const created = await res.json();
-      setExpenses((prev) => [created, ...prev]);
       await fetchExpenses();
       setTitle("");
       setAmount("");
@@ -93,7 +87,6 @@ export default function App() {
       }
 
       setExpenses((prev) => prev.filter((item) => item.id !== id));
-      await fetchExpenses();
     } catch (err) {
       setError(err.message);
     }
@@ -137,6 +130,7 @@ export default function App() {
         <h1 className="text-2xl font-bold mb-4">
           Smart Expense & Budget Tracker
         </h1>
+
         <form
           onSubmit={handleAddExpense}
           className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"
@@ -184,37 +178,63 @@ export default function App() {
             Add Expense
           </button>
         </form>
-        <form onSubmit={handleSaveBudget} className="flex flex-col sm:flex-row gap-2 mb-4">
-            <select
-              value={budgetCategory}
-              onChange={(e) => setBudgetCategory(e.target.value)}
-              className="border rounded-lg px-3 py-2 bg-white"
-            >
-              <option value="Food">Food</option>
-              <option value="Transport">Transport</option>
-              <option value="Bills">Bills</option>
-              <option value="Shopping">Shopping</option>
-              <option value="Other">Other</option>
-            </select>
-            <input
-              type="number"
-              step="0.01"
-              min="0.01"
-              placeholder="Monthly limit"
-              value={monthlyLimit}
-              onChange={(e) => setMonthlyLimit(e.target.value)}
-              required
-              className="border rounded-lg px-3 py-2 bg-white flex-1"
-            />
-            <button
-              type="submit"
-              className="bg-slate-900 text-white font-medium px-4 py-2 rounded-lg hover:bg-slate-800 cursor-pointer"
-            >
-              Save Budget
-            </button>
-          </form>
+
+        <form
+          onSubmit={handleSaveBudget}
+          className="flex flex-col sm:flex-row gap-2 mb-4"
+        >
+          <select
+            value={budgetCategory}
+            onChange={(e) => setBudgetCategory(e.target.value)}
+            className="border rounded-lg px-3 py-2 bg-white"
+          >
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+          <input
+            type="number"
+            step="0.01"
+            min="0.01"
+            placeholder="Monthly limit"
+            value={monthlyLimit}
+            onChange={(e) => setMonthlyLimit(e.target.value)}
+            required
+            className="border rounded-lg px-3 py-2 bg-white flex-1"
+          />
+          <button
+            type="submit"
+            className="bg-slate-900 text-white font-medium px-4 py-2 rounded-lg hover:bg-slate-800 cursor-pointer"
+          >
+            Save Budget
+          </button>
+        </form>
+
+        {budgets.length > 0 && (
+          <div className="mb-6 space-y-2">
+            {budgets.map((b) => {
+              const spent = spentByCategory[b.category] || 0;
+              const limit = Number(b.monthly_limit || 0);
+              return (
+                <div
+                  key={b.id || b.category}
+                  className="flex justify-between text-sm bg-slate-50 px-3 py-2 rounded-lg border"
+                >
+                  <span className="font-medium">{b.category}</span>
+                  <span>
+                    {spent.toFixed(2)} / {limit.toFixed(2)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         {loading && <p className="text-slate-500">Loading expenses...</p>}
-        {error && <p className="text-red-600">{error}</p>}
+        {error && <p className="text-red-600 mb-3">{error}</p>}
+
         <ul className="divide-y">
           {expenses.map((item) => (
             <li
